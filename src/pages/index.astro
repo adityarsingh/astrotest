@@ -1,0 +1,787 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+// Fetch latest 3 blog posts sorted by date
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<Layout>
+
+<!-- ─────────────────────────────────────────
+     HERO
+───────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left: Text content -->
+      <div class="hero-content">
+        <span class="hero-greeting fade-up" style="animation-delay: 0.1s">
+          <span class="greeting-dot"></span>
+          Hi, I'm
+        </span>
+
+        <h1 class="hero-name fade-up" style="animation-delay: 0.2s">
+          Aditya<br />Raj Singh
+        </h1>
+
+        <p class="hero-tagline fade-up" style="animation-delay: 0.35s">
+          <span>Content</span>
+          <span class="sep">×</span>
+          <span>Search</span>
+          <span class="sep">×</span>
+          <span>AI</span>
+        </p>
+
+        <p class="hero-bio fade-up" style="animation-delay: 0.45s">
+          At <strong>Akamai</strong>, I build smarter digital experiences — managing web content at scale, optimizing for SEO &amp; GEO, and automating the boring stuff so teams can focus on what matters.
+        </p>
+
+        <div class="hero-actions fade-up" style="animation-delay: 0.55s">
+          <a href="mailto:adityarsingh.in@gmail.com" class="btn-primary">
+            Let's Connect
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="https://adityarsingh.in/wp-content/uploads/2025/08/aditya-cv.pdf" class="btn-ghost" target="_blank" rel="noopener">
+            Download CV
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-social fade-up" style="animation-delay: 0.65s">
+          <a href="https://www.linkedin.com/in/adityar-singh/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/adityarsingh" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="hero-photo fade-in" style="animation-delay: 0.3s">
+        <div class="photo-frame">
+          <div class="photo-deco"></div>
+          <img
+            src="https://adityarsingh.in/wp-content/uploads/2026/03/1709553466879-edited.jpg"
+            alt="Aditya Raj Singh"
+            width="380"
+            height="480"
+            loading="eager"
+          />
+          <div class="photo-badge">
+            <span class="font-mono">@ Akamai</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Background decoration -->
+  <div class="hero-bg-deco" aria-hidden="true">
+    <div class="deco-ring deco-ring-1"></div>
+    <div class="deco-ring deco-ring-2"></div>
+    <div class="deco-dots"></div>
+  </div>
+</section>
+
+<hr class="hr" />
+
+<!-- ─────────────────────────────────────────
+     CAPABILITIES
+───────────────────────────────────────── -->
+<section class="section skills-section" id="capabilities">
+  <div class="container">
+    <div class="section-label">
+      <span class="num">01 ——</span>
+      <div class="line"></div>
+      <h2>Capabilities</h2>
+    </div>
+
+    <div class="skills-grid">
+      <!-- AI Automation -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73A2 2 0 0 1 10 4a2 2 0 0 1 2-2z"/>
+            <path d="M9 14h.01M15 14h.01M9.5 17.5a3.5 3.5 0 0 0 5 0"/>
+          </svg>
+        </div>
+        <h3>AI Automation</h3>
+        <p>I let machines handle the repetitive — custom GPT agents, automated workflows, invisible helpers that turn hours of work into seconds. The boring stuff, solved once.</p>
+      </div>
+
+      <!-- Website Management -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <path d="m9 8 3 3 3-3"/>
+          </svg>
+        </div>
+        <h3>Website Management</h3>
+        <p>Large-scale website management with AEM and other CMS platforms — ensuring performance, security, and content quality across complex digital properties.</p>
+      </div>
+
+      <!-- SEO / GEO -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+            <path d="M11 8v6M8 11h6"/>
+          </svg>
+        </div>
+        <h3>SEO &amp; GEO</h3>
+        <p>Data-driven strategies that boost visibility on search engines and LLMs alike. Not just found — but found by the right people, at the right moment.</p>
+      </div>
+
+      <!-- Digital Marketing -->
+      <div class="skill-card">
+        <div class="skill-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h3>Digital Marketing</h3>
+        <p>Analytics paired with creativity — campaigns that resonate, convert, and compound. From content strategy to performance metrics that actually matter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hr" />
+
+<!-- ─────────────────────────────────────────
+     ABOUT
+───────────────────────────────────────── -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="section-label">
+      <span class="num">02 ——</span>
+      <div class="line"></div>
+      <h2>About</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-main">
+        <blockquote class="about-quote">
+          "Part marketing, part tech, and part <em>'why hasn't someone automated this already?'</em>"
+        </blockquote>
+
+        <p>
+          I help build smarter, faster digital experiences at Akamai by managing web content, optimizing for SEO and GEO, and automating the boring stuff with AI. From AEM to analytics, I make websites work harder — so users don't have to.
+        </p>
+        <p>
+          I work with AEM, analytics tools, and AI agents to make content not just publishable, but discoverable, localized, and easier to manage. If you're into clean UX, high-impact content, and automating the dull to make room for the meaningful — we'll get along.
+        </p>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="sidebar-item">
+          <span class="sidebar-label">Currently</span>
+          <span class="sidebar-value">Akamai Technologies</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Role</span>
+          <span class="sidebar-value">Web Content &amp; SEO</span>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Focus Areas</span>
+          <div class="tag-list">
+            <span class="tag">AEM</span>
+            <span class="tag">AI Agents</span>
+            <span class="tag">GEO</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+        <div class="sidebar-item">
+          <span class="sidebar-label">Based in</span>
+          <span class="sidebar-value">Bengaluru, India</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<hr class="hr" />
+
+<!-- ─────────────────────────────────────────
+     WRITING
+───────────────────────────────────────── -->
+<section class="section writing-section" id="writing">
+  <div class="container">
+    <div class="section-label">
+      <span class="num">03 ——</span>
+      <div class="line"></div>
+      <h2>Writing</h2>
+      <a href="/blog" class="all-posts-link">All posts →</a>
+    </div>
+
+    <div class="posts-grid">
+      {posts.map((post, i) => (
+        <article class="post-card" style={`animation-delay: ${0.1 + i * 0.1}s`}>
+          <a href={`/blog/${post.slug}`} class="post-link">
+            <div class="post-meta">
+              <time class="post-date" datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
+              {post.data.tags && post.data.tags[0] && (
+                <span class="post-tag">{post.data.tags[0]}</span>
+              )}
+            </div>
+            <h3 class="post-title">{post.data.title}</h3>
+            <p class="post-excerpt">{post.data.description}</p>
+            <span class="post-read">Read essay →</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+</Layout>
+
+<style>
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Greeting */
+.hero-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.greeting-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+  50% { opacity: 0.6; box-shadow: 0 0 16px var(--accent); }
+}
+
+/* Name */
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+/* Tagline */
+.hero-tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.75rem;
+  max-width: none;
+}
+
+.hero-tagline .sep {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* Bio */
+.hero-bio {
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 48ch;
+  margin-bottom: 2.5rem;
+}
+
+.hero-bio strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Actions */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Social */
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.social-link:hover { color: var(--accent); }
+
+/* Photo */
+.hero-photo {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.photo-deco {
+  position: absolute;
+  inset: -10px 10px 10px -10px;
+  border: 1px solid var(--border-accent);
+  border-radius: 4px;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.photo-frame img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(15%) contrast(1.05);
+}
+
+.photo-badge {
+  position: absolute;
+  bottom: -14px;
+  right: -14px;
+  z-index: 2;
+  background: var(--surface-2);
+  border: 1px solid var(--border-accent);
+  padding: 0.5rem 0.875rem;
+  border-radius: 2px;
+}
+
+.photo-badge .font-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+
+/* BG decorations */
+.hero-bg-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+
+.deco-ring-1 {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -200px;
+  opacity: 0.4;
+}
+
+.deco-ring-2 {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  opacity: 0.25;
+  border-color: var(--border-accent);
+}
+
+.deco-dots {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  height: 200px;
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse at bottom left, black 30%, transparent 70%);
+}
+
+/* ═══════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-card {
+  background: var(--bg);
+  padding: 2.5rem 2rem;
+  transition: background 0.25s;
+  position: relative;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.skill-card:hover {
+  background: var(--surface);
+}
+
+.skill-card:hover::before {
+  transform: scaleX(1);
+}
+
+.skill-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  border-radius: 3px;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  transition: background 0.25s;
+}
+
+.skill-card:hover .skill-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.skill-card p {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.45;
+  border-left: 2px solid var(--accent);
+  padding-left: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.about-main p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
+}
+
+/* Sidebar */
+.about-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 0.25rem;
+}
+
+.sidebar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.sidebar-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sidebar-value {
+  font-size: 0.9375rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  padding: 0.25rem 0.625rem;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════
+   WRITING
+═══════════════════════════════════════ */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.all-posts-link {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+
+.all-posts-link:hover { opacity: 0.7; }
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.post-card {
+  background: var(--bg);
+  animation: fadeUp 0.6s var(--ease-out) both;
+}
+
+.post-link {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  height: 100%;
+  transition: background 0.2s;
+}
+
+.post-link:hover {
+  background: var(--surface);
+}
+
+.post-link:hover .post-title {
+  color: var(--accent);
+}
+
+.post-link:hover .post-read {
+  letter-spacing: 0.05em;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+}
+
+.post-date {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-tag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.post-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 0.875rem;
+  transition: color 0.2s;
+}
+
+.post-excerpt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: auto;
+  padding-bottom: 1.5rem;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.post-read {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  transition: letter-spacing 0.25s var(--ease-out);
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-photo {
+    justify-content: center;
+    order: -1;
+  }
+
+  .photo-frame {
+    max-width: 240px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-name {
+    font-size: clamp(2.75rem, 13vw, 4rem);
+  }
+}
+</style>
